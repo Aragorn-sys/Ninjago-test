@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ninjago kampı Testi</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background-color: #ff000057;
+      color: #00332f;
+    }
+    h1 {
+      text-align: center;
+      color: #ff6600;
+    }
+    .question {
+      background: white;
+      border-left: 6px solid #ff0000;
+      padding: 15px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+    }
+    label {
+      display: block;
+      margin: 8px 0;
+      cursor: pointer;
+      user-select: none;
+    }
+    input[type="radio"] {
+      margin-right: 8px;
+      cursor: pointer;
+    }
+    button {
+      background-color: #790000;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: block;
+      margin: 20px auto;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #ff0000;
+    }
+    #result {
+      max-width: 700px;
+      margin: 30px auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      border-left: 6px solid #ff0000;
+      font-size: 18px;
+      line-height: 1.5;
+      display: none;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>NİNJAGO KAMPI TESTİ</h1>
+  <p style="text-align:center;">
+    Aşağıdaki sorulara içtenlikle cevap vererek, hangi elemente daha çok benzediğini keşfet!
+  </p>
+
+  <div id="quiz-container"></div>
+
+  <button id="show-result-btn">Sonucu Göster</button>
+
+  <div id="result"></div>
+
+  <script>
+    const quizData = [
+  {
+    question: "1- kendini nasıl tanımlarsın?",
+    options: [
+      { text: "Hırslı ve saldırgan", god: "ateş" },
+      { text: "bilge ve değişken", god: "enerji" },
+      { text: "sakin ve huzurlu", god: "su" },
+      { text: "güçlü ve iradeli", god: "toprak" },
+      { text: "planlı ve çözüm odaklı", god: "buz" },
+      { text: "eğlenceli ve heyecanlı", god: "yıldırım" }
+    ]
+  },
+  {
+    question: "2- etrafındaki insanlara nasıl davranırsın?",
+    options: [
+      { text: "onları eğlendirmeye odaklanırım", god: "yıldırım" },
+      { text: "onları daima korur ve kollarım", god: "buz" },
+      { text: "onlarla sık sık kavga ederim", god: "ateş" },
+      { text: "onları her şeyimden çok severim", god: "su" },
+      { text: "onlara daima yardım ederim", god: "enerji" },
+      { text: "onlar benim ailem", god: "toprak" }
+    ]
+  },
+  {
+    question: "3- buluşmalar için nereyi seçersin?",
+    options: [
+      { text: "bir restorant veya kafe", god: "yıldırım" },
+      { text: "sahilde huzurlu bir yer", god: "su" },
+      { text: "havalı bir yer", god: "ateş" },
+      { text: "yanımdaki kişi nereyi isterse orası", god: "enerji" },
+      { text: "ıssız bir kayalıkta", god: "toprak" },
+      { text: "resmi ve şık bir mekan", god: "buz" }
+    ]
+  },
+  {
+    question: "4- bir sorunla karşılaştığında ne yaparsın?",
+    options: [
+      { text: "hırslanır ve bana ne denirse 10 katını yaparım", god: "ateş" },
+      { text: "stres altında kalırım ve düzgün düşünemem", god: "yıldırım" },
+      { text: "her ne kadar telaşlansam da durumu kontrol altına alırım", god: "enerji" },
+      { text: "tüm ayrıntıları planlayıp öyle hareket ederim", god: "buz" },
+      { text: "kuvvetimi devreye sokarım. O işi çözer", god: "toprak" },
+      { text: "zamanın halletmesine izin veririm", god: "su" }
+    ]
+  },
+  {
+    question: "5- fiziksel görünüşünün nasıl olmasını isterdin?",
+    options: [
+      { text: "yakışıklı", god: "ateş" },
+      { text: "doğal", god: "enerji" },
+      { text: "stil sahibi", god: "su" },
+      { text: "kaslı", god: "toprak" },
+      { text: "normal", god: "buz" },
+      { text: "dağınık olsa da olur", god: "yıldırım" }
+    ]
+  },
+  {
+    question: "6- hangisi daha önemli",
+    options: [
+      { text: "zeka", god: "buz" },
+      { text: "güç", god: "toprak" },
+      { text: "odaklanma", god: "enerji" },
+      { text: "eğlence", god: "yıldırım"},
+      { text: "kontrolsüz kuvvet", god: "ateş" },
+      { text: "sevgi", god: "su" }
+    ]
+  },
+  {
+    question: "7- hangi kitap türü en iyidir",
+    options: [
+      { text: "komedi", god: "yıldırım" },
+      { text: "polisiye", god: "buz" },
+      { text: "macera", god: "toprak" },
+      { text: "fantastik", god: "ateş" },
+      { text: "aşk", god: "su" },
+      { text: "mitoloji", god: "enerji" }
+    ]
+  },
+  {
+    question: "8- sevdiğin biri hapsolsa naparsın",
+    options: [
+      { text: "derhal harekete geçerim", god: "ateş" },
+      { text: "detaylıca plan yapıp öyle giderim", god: "buz" },
+      { text: "nolcak yaaa o kurtulurr", god: "yıldırım" },
+      { text: "onu yakalayan herkesi düşünmeden yere sererim", god: "toprak" },
+      { text: "haftalarca adına üzülürüm", god: "su" },
+      { text: "onu nasıl kurtarabileceğimi araştırıp arkadaşlarımla saldırırım", god: "enerji" }
+
+    ]
+  },
+  {
+    question: "9- bunların arasından bir harf seç",
+    options: [
+      { text: "s", god: "ateş" },
+      { text: "v", god: "toprak" },
+      { text: "n", god: "yıldırım" },
+      { text: "j", god: "su" },
+      { text: "h", god: "enerji" },
+      { text: "p", god: "buz" }
+    ]
+  },
+  {
+    question: "10- peki hangi ninja olmak isterdin",
+    options: [
+      { text: "Jay", god: "yıldırım" },
+      { text: "Kai", god: "ateş" },
+      { text: "cole", god: "toprak" },
+      { text: "nya", god: "su" },
+      { text: "zane", god: "buz" },
+      { text: "lloyd", god: "enerji" } 
+    ]
+  },
+];
+
+
+    const godDescriptions = {
+      su: "<strong>Su</strong> Akışkanlık ve uyum ile ilişkilidir. Su akışını yönlendirebilir, su dalgaları veya su fırtınaları oluşturabilir. Hem saldırı hem savunma için uygundur. Buzla uyumlu çalışabilir ama yıldırıma karşı dikkatli olunmalıdır.",
+      enerji: "<strong>Enerji/yaşam</strong> Saf elementsel güç olarak kabul edilir. Diğer elementlerin birleşiminden daha üstün bir enerji formudur. Yıkıcı ışık darbeleri ve saf enerji patlamaları yaratabilir. Güçlüdür ama nadir ve zor kontrol edilir.",
+      toprak: "<strong>toprak</strong> Dayanıklılık, güç ve sağlamlıkla ilgilidir. Kaya ve toprak kütlelerini kontrol edebilir, bariyerler ve silahlar oluşturabilir. Fiziksel olarak çok güçlüdür ama esnekliği düşüktür.",
+      yıldırım: "<strong>yıldırım</strong> Elektrik ve enerji akışıyla ilgilidir. Ani saldırılar yapabilir, yıldırım çarpması yaratabilir ve makineler üzerinde etki gösterebilir. Hızlı ve etkili bir elementtir, ancak enerjisi toprak gibi maddelerle dağılabilir.",
+      ateş: "<strong>ateş</strong> Sıcaklık ve alevle ilişkilidir. Bu element, çevreyi ısıtabilir, alev oluşturabilir ve patlamalar yaratabilir. Yüksek saldırı gücüne sahiptir ama su ve buz gibi elementlere karşı zayıftır.",
+      buz: "<strong>buz</strong> Soğuk ve donma ile bağlantılıdır. Suyu dondurabilir, düşmanları yavaşlatabilir ya da tamamen dondurabilir. Savunma açısından güçlüdür. Ancak ateş gibi yüksek sıcaklığa karşı zayıftır."
+    };
+
+    const scores = {};
+
+    function createQuiz() {
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      quizData.forEach((q, i) => {
+        const div = document.createElement("div");
+        div.className = "question";
+
+        const h3 = document.createElement("h3");
+        h3.textContent = q.question;
+        div.appendChild(h3);
+
+        // Seçenekleri karıştır (shuffle)
+        const shuffledOptions = q.options
+          .map(opt => ({ opt, sort: Math.random() }))
+          .sort((a, b) => a.sort - b.sort)
+          .map(({ opt }) => opt);
+
+        shuffledOptions.forEach(opt => {
+          const label = document.createElement("label");
+          const input = document.createElement("input");
+          input.type = "radio";
+          input.name = "question" + i;
+          input.value = opt.god;
+          label.appendChild(input);
+          label.appendChild(document.createTextNode(" " + opt.text));
+          div.appendChild(label);
+        });
+
+        container.appendChild(div);
+      });
+    }
+    function calculateResult() {
+      // Puanları sıfırla
+      for (const q of quizData) {
+        for (const opt of q.options) {
+          scores[opt.god] = 0;
+        }
+      }
+
+      // Tüm soruların cevaplanıp cevaplanmadığını kontrol et
+      let allAnswered = true;
+
+      for (let i = 0; i < quizData.length; i++) {
+        const options = document.getElementsByName("question" + i);
+        let answered = false;
+
+        for (const option of options) {
+          if (option.checked) {
+            scores[option.value]++;
+            answered = true;
+            break;
+          }
+        }
+
+        if (!answered) {
+          allAnswered = false;
+          break;
+        }
+      }
+
+      if (!allAnswered) {
+        alert("Lütfen tüm soruları cevaplayın!");
+        return;
+      }
+
+      // En yüksek puanı bul
+      let maxScore = -1;
+      let resultGod = "";
+
+      for (const god in scores) {
+        if (scores[god] > maxScore) {
+          maxScore = scores[god];
+          resultGod = god;
+        }
+      }
+
+      // Sonucu göster
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = `
+        <p>Test sonucuna göre en çok <em>${resultGod}</em> ustasına benziyorsun!</p>
+        <p>${godDescriptions[resultGod]}</p>
+      `;
+      resultDiv.style.display = "block";
+
+      // Sonuca scroll yap
+      window.scrollTo({ top: resultDiv.offsetTop, behavior: "smooth" });
+    }
+
+    document.getElementById("show-result-btn").addEventListener("click", calculateResult);
+
+    createQuiz();
+  </script>
+</body>
+</html>
